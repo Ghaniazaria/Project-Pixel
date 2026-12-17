@@ -2,7 +2,7 @@
 
 PIXEL ERA is a Windows-first desktop application for scanning files, understanding storage use, finding duplicates and safely reviewing cleanup opportunities. AI Bit's rule is simple: **“I only suggest. You decide what happens to each file.”**
 
-**Planning status:** documentation and an interactive sample prototype. Start with [Phase 01](docs/phases/PHASE_01.md). The stack below is proposed for validation; [Phase 02](docs/phases/PHASE_02.md) records the approved decisions before implementation begins.
+**Planning status:** [Phase 01 audit complete](docs/phase-reports/PHASE_01_REPORT.md). [Phase 02 in review · PE-02/r2](docs/phase-reports/PHASE_02_REPORT_R2.md). A1–A6 and the incremental approval gates are approved. The read-only core still needs feasibility evidence and sign-off. Phase 03 is not authorized.
 
 ## Local-first operation
 
@@ -40,7 +40,7 @@ Reading a file grants no authority to change it. Approval alone moves nothing. P
 | [08 · Testing](docs/phases/PHASE_08.md) | Windows regression evidence and measured resource use |
 | [09 · Packaging](docs/phases/PHASE_09.md) | Verified installer and release evidence |
 
-The phase templates cite `MASTER_PHASES.pdf`. It is absent from this checkout. The retained titles and sequence come from those templates; the proposed technical criteria have not been checked against the PDF. Resolve this source gap in Phase 01.
+The owner ratified the [versioned workspace snapshot](docs/phase-reports/PHASE_02_REPORT.md#1-owner-decisions-and-source-authority) in place of the missing `MASTER_PHASES.pdf`. Original conformity remains unknown; a later copy requires impact review.
 
 ## Design references
 

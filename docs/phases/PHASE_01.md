@@ -1,6 +1,8 @@
 ﻿# Phase 01 - Project Audit
 
-Status: PENDING
+Status: COMPLETED
+
+[Audit report and Phase 02 handoff](../phase-reports/PHASE_01_REPORT.md) — findings recorded; architecture approval remains pending.
 
 ## Source
 MASTER_PHASES.pdf
@@ -51,6 +53,6 @@ Each dependency and critical flow has a supported, unsupported or unverified fin
 
 ## Completion Checklist
 
-- [ ] Record the source baseline and discrepancies.
-- [ ] Review the compatibility matrix and safety assumptions.
-- [ ] Hand off the findings and outstanding decisions to Phase 02.
+- [x] Record the source baseline and discrepancies.
+- [x] Review the compatibility matrix and safety assumptions.
+- [x] Hand off the findings and outstanding decisions to Phase 02.

@@ -40,6 +40,8 @@ Editing the reference prototype, introducing a component library, changing navig
 
 Use Vitest with mocked IPC for stale pages, selection, sort, Cancel, provider failure and decision states. Use the approved Tauri test solution on Windows for keyboard and pointer flows, hide/restore, Back/Forward, dialogs, duplicate Keep, unsuccessful moves and Restore to Pending. Compare all eight screens at the documented breakpoint and representative DPI settings with the design references.
 
+On `#5`, exercise both Keep choices with identical filenames in different folders. Assert by identity that only the unselected copy enters review, and neither is queued if one is in Recovery. Follow the interaction rule rather than the prototype's fixed sample path. Verify that opening `#2` and changing `#6` settings send no analysis data.
+
 ## Deliverables
 
 Integrated screens and typed IPC bindings, interaction tests, visual comparison evidence and any unresolved rendering discrepancies for [Phase 08](PHASE_08.md).

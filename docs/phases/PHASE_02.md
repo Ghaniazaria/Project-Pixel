@@ -1,13 +1,15 @@
 ﻿# Phase 02 - Technical Architecture
 
-Status: PENDING
+Status: IN REVIEW — incremental gates approved; read-only core sign-off pending
+
+[PE-02/r2](../phase-reports/PHASE_02_REPORT_R2.md) is the current decision record. The owner approved separate gates for architecture, isolated feasibility, implementation acceptance, sensitive feature activation and release. **Phase 03 is not authorized.** [PE-02/r1](../phase-reports/PHASE_02_REPORT.md) and [PE-02/FV1](../phase-reports/PHASE_02_FEASIBILITY_VALIDATION_PLAN.md) remain historical evidence.
 
 ## Source
-MASTER_PHASES.pdf
+The owner ratified the [versioned workspace snapshot](../phase-reports/PHASE_02_REPORT.md#1-owner-decisions-and-source-authority) in place of the unavailable `MASTER_PHASES.pdf`.
 
 ## Objective
 
-Formally establish the technical architecture before implementation. The contracts below are proposals until the Phase 01 findings are resolved and approval is recorded.
+Formally establish the architecture for each approved scope before implementation. The first eligible scope is the native read-only scanner and index. Scanned files remain read-only; the private index requires separately bounded local writes. The contracts below remain subject to scoped technical approval.
 
 ## Inputs
 
@@ -15,7 +17,7 @@ Formally establish the technical architecture before implementation. The contrac
 
 ## Requirements
 
-- Decide supported Windows and WebView2 versions, target architectures, toolchains, dependency versions, installer prerequisites, testing tools and resource budgets. Record evidence and the impact assessment from Phase 01 for every deviation.
+- Decide supported Windows and WebView2 versions, target architectures, toolchains, dependency versions, installer prerequisites, testing tools and resource budgets for each scope before approving it. Record evidence and the impact assessment from Phase 01 for every deviation.
 - Keep one local application: a bundled Svelte/TypeScript UI hosted by Tauri 2, with Rust owning jobs, storage, provider traffic and all filesystem authority. No required service, sign-in, network or always-running indexer.
 - Define separate permissions for each operation. Treat WebView inputs, indexed metadata, file data and provider responses as untrusted. Enforce policy in Rust even if a UI control is disabled.
 
@@ -47,7 +49,7 @@ Formally establish the technical architecture before implementation. The contrac
 
 Restrict local files, journals and backups to the user. Use parameterized queries, a schema version and transactional migrations. Test upgrades on copies; refuse incompatible writes on failure. Rebuild disposable index data independently of decisions and recovery records.
 
-Retain the current completed snapshot per scope; discard abandoned staging data. Invalidate derived entries on identity, metadata, scope, algorithm or rule changes. Expire stale approvals. Set a finite activity retention limit at approval and prune resolved history to that limit. Preserve unresolved recovery records until reconciled, including across cache resets. Keep required original paths in protected local records, out of diagnostic logs.
+Retain the current completed snapshot per scope; discard abandoned staging data. Invalidate derived entries on identity, metadata, scope, algorithm or rule changes. Expire stale approvals. Apply A6 to resolved activity and decision history only: 30 days or 10,000 entries, whichever comes first. Preserve unresolved recovery records and quarantined data across retention runs and cache resets. Keep required original paths in protected local records, out of diagnostic logs.
 
 ## Out of Scope
 
@@ -63,10 +65,13 @@ Architecture decision record with versions, alternatives and rationale, trust bo
 
 ## Exit Criteria
 
-Record the reviewer, date and scope of approval. Resolve blocking source, compatibility, security and recovery questions first. [Phase 03](PHASE_03.md) may start only after approval; later changes require an impact review.
+For the read-only core, satisfy [PE-02/r2 C1–C5](../phase-reports/PHASE_02_REPORT_R2.md#3-core-approval-ledger) with reviewed contracts and independent feasibility evidence. Record the reviewer, date, revision, scope, evidence and outstanding exclusions in C6. Product tests remain mandatory in their [owning phases](../phase-reports/PHASE_02_REPORT_R2.md#5-deferred-implementation-acceptance).
+
+Keep source mutation, recovery execution, credential access and external AI transmission excluded and [independently gated](../phase-reports/PHASE_02_REPORT_R2.md#6-sensitive-feature-activation-ledger). Any expansion requires impact review and separate approval. [Phase 03](PHASE_03.md) requires both scoped sign-off and explicit owner authorization to start.
 
 ## Completion Checklist
 
-- [ ] Close audit blockers and record the selected stack.
-- [ ] Review contract examples, lifecycle rules and the offline path against the approved UX.
-- [ ] Record the architecture decision and implementation gate.
+- [x] Record A1–A6, the retained stack and the owner-approved incremental gates.
+- [x] Review contract examples, lifecycle rules and the offline path against the approved UX.
+- [ ] Resolve the in-scope architecture blockers and accept the core feasibility evidence (C1–C5).
+- [ ] Record dated read-only core approval and residual holds (C6).

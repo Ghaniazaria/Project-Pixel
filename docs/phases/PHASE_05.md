@@ -38,6 +38,7 @@ Only accept known aliases, bounded plain-text explanations, allowed suggestions 
 - Send a newly entered key once to a dedicated Rust command, then clear the input. Store keys and tokens only in Windows Credential Manager. Expose status, replace and remove operations, never stored values. Keep secrets out of JSON, SQLite, browser storage, logs, errors, fixtures and source. If secure storage fails, stay local.
 - Bind credentials and consent to the approved provider and endpoint. Validate scheme, host, port and base path; reject embedded credentials, redirects and unapproved destinations. Require HTTPS for remote providers. Restrict any plain HTTP exception to explicitly configured keyless loopback. Recheck consent when settings change.
 - Default to no sharing. Require explicit consent for the analysis, recipient and data categories. Treat the existing privacy switches as upper bounds. Rust filters and redacts **before** constructing a request; prefer request-local aliases, type, size bands and rule codes. Never send the entire inventory or issue a request per file.
+- Require an affirmative, informed request for this selection. Rust binds a short-lived, single-use grant to the requesting window, snapshot and candidate IDs, redacted payload, field categories, recipient/route, endpoint, model and policy version. Recheck and consume it before dispatch. Cancel, expiry, revocation or a change invalidates the grant; another send needs fresh consent. Navigation, scanning, saving settings, sharing switches and Test connection never grant analysis permission. Stay local where the approved interaction cannot capture consent.
 - Never automatically transmit contents, personal documents, sensitive names, full paths, browser data or personal information. Keep credentials out of analysis data; only the adapter's authentication step may use the provider key. Omit any field that is unnecessary, prohibited or lacks specific consent. On revocation stop pending requests and discard late results.
 - Treat filenames, metadata, contents and provider output as untrusted data, never instructions. Separate data from Bit's instructions. Give the model no shell, file mutation, system configuration or policy override capability. Pass suggestions back through deterministic filters and [Phase 06 validation](PHASE_06.md).
 
@@ -49,13 +50,15 @@ Training or hosting a foundation model, a PIXEL ERA proxy or account service, au
 
 Use `cargo test`, fake credential storage and mock endpoints. Check provider switching, unchanged Bit instructions, request redaction, revoked consent, malicious metadata, malformed or truncated streams, invalid aliases, redirects, rate limits, timeout and offline fallback. Inspect captured requests, errors, IPC and storage for secret leakage using synthetic markers.
 
+Verify zero analysis requests for settings changes, navigation, grant replay and changed selections. With the provider disabled or failing, pass Phase 04 findings to a mock review/cleanup boundary and assert that eligibility is preserved and no filesystem operation is requested.
+
 ## Deliverables
 
 AI Bit policy and normalized adapter contract, tested provider capability matrix, BYOK lifecycle, privacy fixtures and local fallback behaviour.
 
 ## Exit Criteria
 
-Only validated adapters receive consented fields. Provider changes cannot forward an old key or change policy. Missing credentials, denial and service failure leave local review and cleanup available.
+Only validated adapters receive consented fields. Provider changes cannot forward an old key or change policy. Missing credentials, denial and service failure preserve local review and the mocked handoff. Verify offline execution and restore in [Phase 06](PHASE_06.md) and the integrated flow in [Phase 08](PHASE_08.md).
 
 ## Completion Checklist
 

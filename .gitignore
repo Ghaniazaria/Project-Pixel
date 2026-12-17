@@ -1,0 +1,43 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js and Svelte
+node_modules/
+dist/
+build/
+.svelte-kit/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Rust and Tauri
+target/
+src-tauri/gen/schemas/
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Runtime data
+logs/
+*.log
+cache/
+quarantine/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini

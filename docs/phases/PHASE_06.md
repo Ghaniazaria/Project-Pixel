@@ -44,6 +44,8 @@ Permanent deletion, recursive directory deletion, automatic system cleanup, comm
 
 Use `cargo test` with a fake operation layer and disposable Windows fixtures. Prove zero mutation on approval alone, Cancel, rejected plans, replay, link substitution, target replacement, missing Keep copy and failed journal writes before execution. Test unsupported bins, partial batches, interruption between move and journal update, restore collision, successful restore and unavailable recovery items.
 
+With networking blocked and no provider configured, take a local finding through approval, preview, confirmed move and restore on a supported fixture. Verify the journal and return to Pending without a provider call.
+
 ## Deliverables
 
 Policy checks, dry-run and execution contracts, validated Recovery mechanisms, activity and recovery journal, restore handling and failure fixtures for [GUI integration](PHASE_07.md).
