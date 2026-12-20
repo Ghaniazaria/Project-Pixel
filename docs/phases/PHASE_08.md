@@ -34,6 +34,7 @@ Use a release build on identified hardware. Record CPU, RAM, storage medium, Win
 | Startup | Time process launch to first usable Dashboard, separately for a fresh profile and a populated index. |
 | Idle memory | After startup settles, sample the app and attributable WebView2 process IDs for a fixed idle interval. Sum private working sets once per process; report steady and peak values and the attribution method. |
 | Scan throughput and indexing | On fixed trees including a million-entry case, time traversal to published snapshot. Record entries/s, skips, peak memory, SQLite growth and page latency. Repeat after a known set of changes. |
+| Incremental analysis | Apply the [04B production integration requirements](PHASE_04B.md#production-integration-requirements) to workloads of hundreds of thousands and millions of entries. Verify cross-batch results against known totals and identities. Report integrated release measurements separately from 04A synthetic debug results. |
 | CPU and disk | Sample process CPU, read/write bytes per second, disk busy time and queue depth during idle, scan, hashing and cancellation. Compare concurrency settings on the same volume. |
 | Duplicate detection | Vary duplicate ratio and file size. Measure time, bytes sampled and fully read, cache hits and verified matches against ground truth. |
 | UI responsiveness | During scanning and hashing, measure input-to-render latency for search, scrolling and navigation, plus Cancel-to-stop latency. Report tail latency and stalls. |

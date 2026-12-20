@@ -86,3 +86,14 @@ The preferred stack must be validated during Phase 01 and formally approved duri
 - Never fabricate benchmarks or test results.
 - Stop at the end of each phase and wait for explicit user approval.
 - Never automatically proceed to the next phase.
+
+### Approved sequencing exception · PE-02/r3
+
+On 2026-12-20 the owner approved [R1–R7](docs/phase-reports/PHASE_02_REPORT_R3.md).
+Only isolated, synthetic [04A](docs/phases/PHASE_04A.md) work may overlap open
+[03B](docs/phases/PHASE_03B.md). No filesystem integration, real data,
+executable recommendations or sensitive capabilities. Observe the dated
+tooling gate and stop at the 04A report. All V01–V12 evidence, owner closure
+of 03, acceptance of 04A, contract and security review and separate owner
+authorization are required before [04B](docs/phases/PHASE_04B.md).
+This exception creates no other parallel or automatic phase transitions.

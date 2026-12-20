@@ -2,7 +2,11 @@
 
 PIXEL ERA is a Windows-first desktop application for scanning files, understanding storage use, finding duplicates and safely reviewing cleanup opportunities. AI Bit's rule is simple: **“I only suggest. You decide what happens to each file.”**
 
-**Planning status:** [Phase 01 audit complete](docs/phase-reports/PHASE_01_REPORT.md). [Phase 02 in review · PE-02/r2](docs/phase-reports/PHASE_02_REPORT_R2.md). A1–A6 and the incremental approval gates are approved. The read-only core still needs feasibility evidence and sign-off. Phase 03 is not authorized.
+**Project status · 2026-12-20:** [Phase 01 audit complete](docs/phase-reports/PHASE_01_REPORT.md). [Phase 02 closed · C6 owner approval](docs/phase-reports/PHASE_02_REPORT_R2.md#10-phase-02-closure). The owner approved [PE-02/r3 · R1–R7](docs/phase-reports/PHASE_02_REPORT_R3.md) for one change to sequencing. A1–A6 remain in force. Synthetic measurements describe the lab only.
+
+**03A accepted · Phase 03 open.** The [native scanner and private SQLite index](docs/phase-reports/PHASE_03_REPORT.md) passed 12 ordinary synthetic test groups. All [03B Class V cases](docs/phases/PHASE_03B.md) remain mandatory and unexecuted.
+
+**04A accepted · Phase 04 open.** The owner accepted the [isolated analysis library](analysis-core/src/lib.rs) and [16/16 synthetic results](docs/phase-reports/PHASE_04A_REPORT.md#owner-acceptance) subject to all documented limitations. P04A-EX-01 expired on completion. [04B integration](docs/phases/PHASE_04B.md) remains blocked. The 4,096-entry limit applies only to the isolated 04A analysis run. [Production-scale evaluation](docs/phases/PHASE_04B.md#production-integration-requirements) remains outstanding. Sensitive operations remain disabled and P-SPACE-01 remains open before release.
 
 ## Local-first operation
 
@@ -32,8 +36,8 @@ Reading a file grants no authority to change it. Approval alone moves nothing. P
 |---|---|
 | [01 · Project Audit](docs/phases/PHASE_01.md) | Compatibility evidence, risks and unresolved decisions |
 | [02 · Technical Architecture](docs/phases/PHASE_02.md) | Approved boundaries, contracts, data lifecycle and policies |
-| [03 · Core Filesystem Engine](docs/phases/PHASE_03.md) | Cancellable scans and a paged local index |
-| [04 · Analysis Engine](docs/phases/PHASE_04.md) | Deterministic findings, storage totals and verified duplicates |
+| [03 · Core Filesystem Engine](docs/phases/PHASE_03.md) | 03A native core and ordinary tests; 03B adversarial Windows validation |
+| [04 · Analysis Engine](docs/phases/PHASE_04.md) | 04A metadata rules and candidate estimates; 04B native integration and verified duplicates |
 | [05 · AI Integration](docs/phases/PHASE_05.md) | Optional provider adapters, Bring Your Own Key (BYOK) and privacy controls |
 | [06 · Security and Operations](docs/phases/PHASE_06.md) | Validated moves, activity records and restore handling |
 | [07 · GUI Integration](docs/phases/PHASE_07.md) | Approved shell and screens connected to Rust |

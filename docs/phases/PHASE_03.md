@@ -1,9 +1,17 @@
 ﻿# Phase 03 - Core Filesystem Engine
 
-Status: PENDING
+Status: OPEN · 03A ACCEPTED · [03B MANDATORY](PHASE_03B.md). Under [PE-02/r3 R2–R3](../phase-reports/PHASE_02_REPORT_R3.md) on 2026-12-20 the owner accepted the [native implementation and 12 ordinary synthetic test groups](../phase-reports/PHASE_03_REPORT.md) with their limitations. All V01–V12 still require separately authorized native evidence. Only [04A](PHASE_04A.md) may overlap. Formal handoff and [04B](PHASE_04B.md) remain blocked.
+
+## Authorization
+
+On 2026-12-17 the PIXEL ERA product owner explicitly authorized Phase 03 and separately approved [P03-EX-01 as proposed](../phase-reports/PHASE_02_REPORT_R2.md#phase-03-readiness). [C6](../phase-reports/PHASE_02_REPORT_R2.md#10-phase-02-closure) sets the scope. A1–A6, P-SPACE-01 and all activation and release gates remain in force.
+
+P03-EX-01 covers only the embedded `serde_json` 1.0.150 in Cargo and 1.0.145 in the rustc driver of the verified official Rust 1.100.1 Windows MSVC x64 toolchain on this workstation. Residual denial-of-service and unidentified path risks remain. Local, non-distributable Phase 03 development and debug tests only: standard user, trusted sources and synthetic inputs, private caches, built-in target, locked offline builds, no wrappers, custom targets or optional JSON diagnostics. Review the actual graph before compilation. Every project and build copy of `serde_json` still requires reviewed 1.0.157 or newer.
+
+Stop on new applicable findings, toolchain change or changed inputs pending review. Expire at the next official stable Rust release or **2027-01-16**, whichever comes first. Reassess the next stable; adopt compatible patched official tools when available with installation approval. No automatic renewal, real user data, CI, release, packaging, sensitive operations or other phases. C2-EX-01 is unchanged. Class V cases still require separately approved containment and rollback.
 
 ## Source
-MASTER_PHASES.pdf
+The [owner-ratified workspace snapshot (A1)](../phase-reports/PHASE_02_REPORT.md#1-owner-decisions-and-source-authority) governs in place of the unavailable `MASTER_PHASES.pdf`.
 
 ## Objective
 
@@ -46,6 +54,6 @@ An offline scan exposes consistent pages and explicit coverage gaps. Cancelled w
 
 ## Completion Checklist
 
-- [ ] Verify scope and Windows edge cases under a standard user.
-- [ ] Verify cancellation, incremental invalidation and bounded delivery.
-- [ ] Hand off versioned metadata and coverage information to Phase 04.
+- [ ] Verify scope and Windows edge cases under a standard user. Ordinary NTFS cases passed; adversarial Windows and storage cases remain open.
+- [x] Verify cancellation, incremental invalidation and bounded delivery in the authorized synthetic lab.
+- [ ] Hand off versioned metadata and coverage information to Phase 04. The [native contract](../phase-reports/PHASE_03_REPORT.md#native-consumer) is documented; formal handoff awaits exit acceptance.

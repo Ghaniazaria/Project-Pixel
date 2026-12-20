@@ -1,9 +1,9 @@
 ﻿# Phase 04 - Analysis Engine
 
-Status: PENDING
+Status: OPEN · [04A synthetic analysis](PHASE_04A.md) [accepted by the owner on 2026-12-20](../phase-reports/PHASE_04A_REPORT.md#owner-acceptance) with all documented limitations. [04B integration](PHASE_04B.md) remains blocked under [PE-02/r3 R7](../phase-reports/PHASE_02_REPORT_R3.md). [03B](PHASE_03B.md) remains mandatory and open. The requirements and exit checklist below cover the whole phase.
 
 ## Source
-MASTER_PHASES.pdf
+[Owner-ratified workspace snapshot (A1)](../phase-reports/PHASE_02_REPORT.md#1-owner-decisions-and-source-authority) in place of the unavailable `MASTER_PHASES.pdf`.
 
 ## Objective
 
@@ -44,6 +44,8 @@ The same snapshot, rules and evaluation time produce the same local findings wit
 
 ## Completion Checklist
 
+- [x] Record owner acceptance of the isolated 04A implementation and 16/16 synthetic results.
+- [ ] Evaluate the [production integration requirements](PHASE_04B.md#production-integration-requirements) after separate 04B authorization.
 - [ ] Validate summaries and explanations against known fixtures.
 - [ ] Verify staged hashing, cache invalidation and Keep invariants.
 - [ ] Confirm that local findings work without a provider.

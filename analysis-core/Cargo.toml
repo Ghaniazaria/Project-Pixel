@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "pixel-era-analysis"
+version = "0.1.0"
+edition = "2024"
+publish = false
+build = false
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
+
+[lib]
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[test]]
+name = "acceptance"
+path = "tests/acceptance.rs"
+
+[profile.dev]
+incremental = false

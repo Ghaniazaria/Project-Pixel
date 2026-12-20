@@ -1,8 +1,8 @@
 # Phase 02 — Technical architecture decision record · PE-02/r2
 
-**Gate rules approved · Read-only core approval pending · Phase 02 in review · Phase 03 NO-GO**
+**Phase 02 closed · C6 approved 2026-12-17 for the native read-only core only · [Subsequent Phase 03 authorization](../phases/PHASE_03.md#authorization)**
 
-**Decision recorded 2026-12-16.** The PIXEL ERA product owner approved the incremental gates in [PE-02/FV1 §5](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#5-phase-dependency-analysis-and-proposed-gate-revision). A named reviewer still has to accept the core evidence and sign the exact scope. Starting Phase 03 requires a separate owner instruction.
+**Decision history.** On 2026-12-16 the PIXEL ERA product owner approved the incremental gates in [PE-02/FV1 §5](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#5-phase-dependency-analysis-and-proposed-gate-revision). The [dated C6 decision and evidence](#10-phase-02-closure) close the core architecture review. The status and proposal below describe the decision point at closure, before the separate Phase 03 approvals.
 
 This record governs evidence placement and approval scope in [Phase 02](../phases/PHASE_02.md). It supersedes the all-at-once reading of [PE-02/r1 §9](PHASE_02_REPORT.md#9-approval-ledger-and-phase-03-readiness). The [Phase 01 findings](PHASE_01_REPORT.md#findings-and-decisions), r1 contracts and FV1 evidence retain their original dates and evidence status. The [project rules](../../AGENTS.md) and Phase 01–09 sequence apply. This revision authorizes documentation only.
 
@@ -25,15 +25,15 @@ This record governs evidence placement and approval scope in [Phase 02](../phase
 
 ### Five gates
 
-| Gate | Decision and timing | State at r2 |
+| Gate | Decision and timing | State at closure |
 |---|---|---|
-| Architecture | Define the exact capability set, constraints and acceptance criteria. Sign the core only after the applicable feasibility evidence is accepted. | Rules approved; technical sign-off pending |
-| Isolated feasibility | Prove primitives with an independent synthetic fixture or review equivalent reproducible evidence. No production implementation is needed. | Core proofs pending |
+| Architecture | Define the exact capability set, constraints and acceptance criteria. Sign the core only after the applicable feasibility evidence is accepted. | C6 approved for the scope below |
+| Isolated feasibility | Prove primitives with an independent synthetic fixture or review equivalent reproducible evidence. No production implementation is needed. | C2–C5 accepted under C2-EX-01 |
 | Implementation acceptance | Once separately authorized, each phase tests its actual product code against its own exit criteria. | 03–09 pending |
 | Sensitive feature activation | Require independent evidence and owner authorization for each privileged capability. Lab permission cannot enable production access. | All disabled |
 | Release acceptance | Require integrated and packaged evidence on A2 and a recorded disposition of P-SPACE-01 before release. | Pending |
 
-### Proposed scope for the first signature
+### Approved scope of C6
 
 The only eligible scope is the **native read-only scanner and index contract** in [r1 §§3–5](PHASE_02_REPORT.md#3-proposed-architecture-and-trust-boundaries). The reviewer must be able to identify both the permitted operations and the missing capabilities:
 
@@ -50,22 +50,22 @@ The only eligible scope is the **native read-only scanner and index contract** i
 | [FV1 §§1–2](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#2-dependency-evidence): the corroborated 2026-12-15 snapshot verified the non-yanked `serde_json` 1.0.157 archive and the three cited advisory fixes. The 22 sampled candidates returned no OSV IDs. | The historical date conflict is resolved for that sample. No project lock, complete transitive review or current security clearance. Reject 1.0.154–156; require 1.0.157 or a newer reviewed compatible patch in every resolved copy, including tools. |
 | [FV1 §3](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#3-windows-workstation-and-smallest-setup): Windows 11 Home x64; Rust, MSVC and SDK not detected in the checked locations. | Inventory is dated, not proof of absence, capacity today or readiness. No fresh host or registry investigation in r2. |
 
-**Unverified assumptions:** the exact native graph builds and remains maintainable; selected Win32 projections meet the read boundary; bounded work and cancellation work together; the linked SQLite configuration protects private state and rolls back safely. The shell, trusted activation, vault, transport, recovery and installer have no runtime clearance. No performance target has been measured.
+**Evidence boundary:** the table describes the original inputs. [Section 10](#10-phase-02-closure) records subsequent synthetic validation. Product maintainability, enforcement and performance remain unverified. The shell, trusted activation, vault, transport, recovery and product installer have no runtime clearance.
 
 ## 3. Core approval ledger
 
-These are the **remaining Phase 02 blockers for the narrow scope**. The IDs trace to [Phase 01 D1–D4](PHASE_01_REPORT.md#security-evidence-and-dependency-gates) and [r1 §9](PHASE_02_REPORT.md#9-approval-ledger-and-phase-03-readiness). All rows are open. The decision owner may use supplied evidence meeting the same criteria instead of authorizing work on this machine.
+These criteria trace to [Phase 01 D1–D4](PHASE_01_REPORT.md#security-evidence-and-dependency-gates) and [r1 §9](PHASE_02_REPORT.md#9-approval-ledger-and-phase-03-readiness). The owner accepted C1–C5 for the scope above. See [§10](#10-phase-02-closure) for the decision, conditions and evidence.
 
 | ID / reviewer | Required evidence for acceptance | Status |
 |---|---|---|
-| C1 · Architecture / owner | Sign the scope, threat and refusal rules, target and servicing policy, exact native inputs, IPC/data contracts, schema, resource limits and measurement method. Name maintainers and record any deviation and impact. | Pending decision |
-| C2 · Build + security · D1/D2 | Before any build steps, review the minimal fixture manifest, lock, target and feature tree, including normal/build/dev dependencies, duplicate parsers, native sources, build scripts, tools, checksums, licenses, provenance and current advisories. Block unexplained versions, unsupported APIs or unresolved security findings. | No resolved graph |
-| C3 · Windows build · D1/D2 | Reproduce a clean, locked, offline `x86_64-pc-windows-msvc` compile/link from reviewed inputs. Record compiler, linker, SDK, OS and binaries. Exercise the required read-only Win32 calls on ordinary synthetic data as a standard user. Verify excluded capabilities are absent. | No build proof |
-| C4 · Rust + security · D2 | In an independent harness, reject unauthorized scope/owner, malformed or oversized input, stale cursors and forbidden operations before access. Demonstrate bounded backpressure, cancellation and a single terminal result against fake work. No renderer required for this native boundary. | No boundary proof |
-| C5 · Storage · D3 | Identify linked SQLite and flags, verify security fixes including WAL fixes, private storage and sidecar access, foreign keys and integrity. On a disposable local DB, prove commit, normal reopen/checkpoint, failed migration rollback and preservation of the previous generation on simulated write failure. Verify cache rebuild cannot discard durable records using synthetic sentinel rows. Refuse unsafe storage. | No on-disk proof |
-| C6 · Named architecture reviewer | Accept C1–C5 with dated artifact references, exact revision, tested configurations, exclusions and remaining holds. Record approval limited to the **read-only core** or reasons for refusal. | No signature or approval date |
+| C1 · Architecture / owner | Sign the scope, threat and refusal rules, target and servicing policy, exact native inputs, IPC/data contracts, schema, resource limits and measurement method. Name maintainers and record any deviation and impact. | Approved; provisional budgets |
+| C2 · Build + security · D1/D2 | Before any build steps, review the minimal fixture manifest, lock, target and feature tree, including normal/build/dev dependencies, duplicate parsers, native sources, build scripts, tools, checksums, licenses, provenance and current advisories. Block unexplained versions, unsupported APIs or unresolved security findings. | Passed under C2-EX-01 |
+| C3 · Windows build · D1/D2 | Reproduce a clean, locked, offline `x86_64-pc-windows-msvc` compile/link from reviewed inputs. Record compiler, linker, SDK, OS and binaries. Exercise the required read-only Win32 calls on ordinary synthetic data as a standard user. Verify excluded capabilities are absent. | Passed on 26H2 |
+| C4 · Rust + security · D2 | In an independent harness, reject unauthorized scope/owner, malformed or oversized input, stale cursors and forbidden operations before access. Demonstrate bounded backpressure, cancellation and a single terminal result against fake work. No renderer required for this native boundary. | Passed in harness |
+| C5 · Storage · D3 | Identify linked SQLite and flags, verify security fixes including WAL fixes, private storage and sidecar access, foreign keys and integrity. On a disposable local DB, prove commit, normal reopen/checkpoint, failed migration rollback and preservation of the previous generation on simulated write failure. Verify cache rebuild cannot discard durable records using synthetic sentinel rows. Refuse unsafe storage. | Passed on synthetic DB |
+| C6 · Named architecture reviewer | Accept C1–C5 with dated artifact references, exact revision, tested configurations, exclusions and remaining holds. Record approval limited to the **read-only core** or reasons for refusal. | Product owner approved 2026-12-17 |
 
-For C1, accept or revise the [r1 numeric proposals](PHASE_02_REPORT.md#numeric-review-budgets) explicitly. The core proposals include one scan, four blocking readers globally/two per volume, 1 MiB chunks, queue caps of 1,024 entries **and** 8 MiB, one writer/two readers, 64 KiB requests, 512 KiB replies, 100 default/250 maximum rows and five progress events/s. Include the batch, wait and cancellation limits in the decision. A6 alone is an approved retention limit. Record later feature budgets before their scope is approved; measurements belong to 08/09.
+For C1 the owner accepted the [r1 core budgets](PHASE_02_REPORT.md#numeric-review-budgets) as provisional engineering baselines: one scan, four blocking readers globally/two per volume, at most two hash slots within those readers, 1 MiB chunks, queue caps of 1,024 entries **and** 8 MiB. One writer/two readers; flush at the first of 256 rows, 1 MiB or 100 ms; busy wait ≤2 s. Requests ≤64 KiB, replies ≤512 KiB, 100 default/250 maximum rows, five progress events/s, terminal exempt. Target Cancel acknowledgement ≤250 ms p95; measure drain separately. A6 governs retention. Product measurements belong to 08/09.
 
 Each proof needs a dated source, fixture and lock identity, target/build, reproduction steps, expected and observed results, sanitized logs, reviewer and disposition. Verify the provenance of supplied results. Record gaps by A2 configuration; one build cannot certify the other. Reopen affected checks on version, feature, authority or storage changes. Review actual product locks **before use**; fixture locks cannot approve them.
 
@@ -85,6 +85,8 @@ Each proof needs a dated source, fixture and lock identity, target/build, reprod
 For V, use an existing approved disposable guest or review reproducible results from one. Follow [FV1 containment rules](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#4-isolation-strategy-and-evidence-sufficiency): verify the rollback checkpoint, isolate the guest from host storage and clipboard, use synthetic accounts and markers, and disconnect networking for safety tests. Run as a standard user and confine faults to dedicated test volumes. Never target user data, system directories or installed applications for cleanup or recovery. Obtain explicit case and rollback permission. If no suitable guest is available, keep the affected tests open. No Windows edition upgrade, hypervisor setup, purchase or subscription is needed for R/T/N.
 
 ### Prioritized Phase 03 setup
+
+The following estimates and candidate versions are historical planning inputs. See [§10](#10-phase-02-closure) for the actual tools and limits on reuse.
 
 **Install nothing now.** First reuse verified tools or an existing build environment. If missing, only the following native tool groups are needed for the proposed local build. The [FV1 acquisition plan](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#minimum-acquisition-and-resource-plan) supplies sources and estimates. These are candidates, not current patch attestations or installation authority.
 
@@ -129,10 +131,9 @@ Release requires the 08 report and 09 evidence for the exact shipped configurati
 
 ## 8. Owner approvals still needed
 
-1. **Next:** name the core reviewer, accept or revise C1 contracts and limits, and choose supplied evidence or a named local synthetic validation scope. No need to approve the gate split again.
-2. **If local work is chosen:** authorize the exact tool components missing after inventory, machine, disk impact and privileges. Authorize any system change or reboot explicitly. Separately authorize the fixture location and lifecycle, dependency acquisition/cache and lock generation. Review C2 before allowing build scripts, compilation and C3–C4 runs. Authorize C5 database writes, rollback cases and teardown specifically.
-3. **After evidence review:** record C6 with date, reviewer, scope, revision and residual holds. Issue a separate Phase 03 start instruction if desired. No automatic transition.
-4. **Only when needed:** approve each lab case, guest and reset scope before V testing; approve later scope expansions, trusted interactions and each sensitive activation independently. Resolve P-SPACE-01 and authorize release separately.
+1. Decide [Phase 03 toolchain use](#phase-03-readiness) and separately authorize the phase start.
+2. Authorize any system changes, fixture teardown, or VM cases and reset scopes separately.
+3. Approve later scope expansions, trusted interactions and each sensitive activation independently. Resolve P-SPACE-01 and authorize release separately.
 
 ## 9. Revision and file record
 
@@ -145,3 +146,56 @@ Documentation-only revision against `master` at `38565bf22da094e14dd360d923ce6a3
 | [README.md](../../README.md) | Point planning status to r2. Entry `528fe56e7747a21297bab9a8b7c4818ac8b03784`. |
 
 Historical evidence: [PE-02/r1](PHASE_02_REPORT.md) `a80a011dffd43484c68bf474cd19a878068e8079` and [PE-02/FV1](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md) `336e9dc82afacee622244f4bcff353c4664455c2`. No installation, experiment, implementation, activation or phase start is authorized by this record.
+
+## 10. Phase 02 closure
+
+**2026-12-17 · C6 approved.** The PIXEL ERA product owner, acting as the designated architecture reviewer, explicitly approved the following in conversation after reviewing C1–C5:
+
+> I explicitly approve C6 and the narrowly scoped read-only core architecture under PE-02/r2, subject to all recorded limitations.
+
+**Approved baseline:** `main` at `49e57d43d8692d5d08e0a37d857010875520e0cf`; PE-02/r2 Git blob `7e0c7af832042bf548b586f96bf1841d3209dcb9` before this closure entry. The decision covers [§1](#1-decisions-and-scope) and the [r1 core contracts](PHASE_02_REPORT.md#3-proposed-architecture-and-trust-boundaries): scoped metadata reads, bounded jobs and results, and separated private index writes. A1–A6 remain binding. No source changes, arbitrary bridges, renderer, Move, Restore, vault, provider access or AI Send are approved by C6. P-SPACE-01 remains open under [§7](#7-release-conditions).
+
+### Accepted feasibility evidence
+
+OpenCode conducted the technical review on 2026-12-17 as a standard user on Windows 11 26H2 x64 `26300.10253`, `x86_64-pc-windows-msvc`. Actual inputs: official Rust/Cargo 1.100.1, Build Tools 18.13.2, MSVC 19.52.37032, linker 14.52.37032.0, Windows SDK 10.0.26100.9457. The isolated fixture used Tokio 1.54.2, windows 0.62.2, Serde/core/derive 1.0.230, serde_json 1.0.157, rusqlite 0.44.0 and bundled libsqlite3-sys 0.41.0.
+
+| Gate | Result accepted by the owner |
+|---|---|
+| C2 | After the initial toolchain stop and explicit C2-EX-01 approval, all 36 archive checksums matched the registry and lock; 3,227 extracted files matched. Reviewed features, licenses, provenance, native sources, seven build scripts and host macros. Two `syn` major versions serve different macros. No additional host parser. OSV and RustSec returned no applicable findings for the locked graph at review time. |
+| C3 | Clean frozen offline debug build and Windows link in 66 s. Two synthetic NTFS entries had exact UTF-16 paths, distinct stable 128-bit IDs and correct sizes. Metadata-only probe; source hashes unchanged. Reviewed imports and entry point for excluded capabilities. |
+| C4 | Six test groups passed: denial before simulated access, request and page limits, backpressure, bounded workers and drain, terminal serialization, batch thresholds. Across 40 synthetic cancellations, p95 acknowledgement was 400 ns and p95 drain 70.4 µs. Cancellation won all 64 races; a separate deterministic case covered publication first. |
+| C5 | Linked SQLite 3.55.0 matched upstream source ID and C SHA3-256, including the WAL-reset fix. WAL, FULL sync, strict tables, foreign keys, trusted schema off and extension loading omitted. Private DB, backup and live WAL/SHM ACLs verified; eight unsafe metadata cases refused in simulation. Busy checkpoint returned in 211 ms; subsequent checkpoint 11/11. Failed v2 migration rolled back to v1; failed publication preserved generation 2 on reopen. Cache rebuild to 4 retained four durable sentinels. Integrity OK; no FK violations. |
+
+**Limits:** These are fixture observations, not scanner throughput, user-visible cancellation latency, production durability or release benchmarks. No 25H2 run, product implementation or packaged verification. [Class V tests](#which-checks-need-a-vm) remain required for applicable adversarial NTFS, cross-user, volume loss, exhaustion and interruption claims. Test applicable edge cases before Phase 03 exit. Both A2 targets still require integrated evidence.
+
+**Evidence location:** `%TEMP%\opencode\pe02-core\` on the validation workstation, outside Git. `fixture\Cargo.toml` SHA-256 `779d9cda17345400a578c0bda04ce655220ecb77ceedc84b521886a647a51991`; `fixture\Cargo.lock` SHA-256 `d2c48afdca0e9e558c47167e3930ff273caf7896ebda93406602894624be2b0c`. The local `evidence\` records below identify reproduction steps, source and binary hashes and logs. Their earlier pending-C6 statements describe the pre-approval run. The summary here survives temporary storage cleanup.
+
+| Local result record | SHA-256 | Supporting evidence |
+|---|---|---|
+| `C2-result.txt` | `ce6f38af46b52ffaffc6ee304e8e09acfe18a7db28f4b9dbdbd1ad64815006e7` | `audit.json`, `osv.json`, `rustsec.json`, `tree.txt` |
+| `C3-result.txt` | `d84277f93f06efdbef83bc4e74fa2f13b87de60abe97798626909cef23ad254c` | `C3-build-sanitized.txt`, `C3-imports.txt`, `C3-run.txt` |
+| `C4-result.txt` | `d1ea8e2607215c2be55500c2247de714b2812010aaa64b2d5a208b345216ed62` | `C4-tests.txt` |
+| `C5-result.txt` | `5395b6d6ab2c41b916ab53d9697fbced67b0725db1dbadfd06d1d138f5b63b6f` | `C5-tests.txt`, `sqlite-upstream.txt` |
+
+### Security holds
+
+**C2-EX-01 — Phase 02 feasibility only.** The owner's exception covered only `serde_json` embedded in the verified official Windows MSVC x64 Cargo 1.100.1 (1.0.150) and rustc driver 1.100.1 (1.0.145). Both fall within the [three advisory ranges](PHASE_02_FEASIBILITY_VALIDATION_PLAN.md#parser-decision). Cargo enables `raw_value`; tooling denial of service and unidentified paths remain residual risks. Standard user, trusted synthetic inputs, private caches, frozen offline builds, built-in target, no wrappers, custom target JSON or unnecessary JSON diagnostics. No production implementation, release build or permanent advisory suppression. Application and project build dependencies still require reviewed `serde_json` ≥1.0.157 in every copy.
+
+Expiry is the **next official stable Rust release or 2027-01-16, whichever comes first**. A new applicable finding or toolchain change invalidates the exception immediately. Reassess the next stable and adopt compatible patched official tooling when available, with installation approval. Closure grants no further use, regardless of the calendar deadline.
+
+**Microsoft catalog discrepancy — unresolved.** For Build Tools 18.13.2 the independent comparison of `VisualStudio.vsman` found:
+
+| Representation | Bytes | SHA-256 |
+|---|---:|---|
+| Channel declaration | 32,010,258 | `f20d9f1ee37641a79e4ae049ae4fbb8727d65aee2837e5609caf84623d8bb70f` |
+| CDN response | 18,824,106 | `3f82f14d31c63915cdf1e3caee5c562bb937727423e0d557abe52594addfc29f` |
+
+The owner authorized the signed, checksum-verified bootstrapper and official installer with built-in verification. Setup exited 0 with no reported integrity failure. This does not cryptographically reconcile the catalog.
+
+### Phase 03 readiness
+
+**Architecture approved; implementation on hold.** The 2026-12-17 assessment found no supported patched stable upgrade. The installed toolchain built the fixture but fails the parser floor for Phase 03. C2-EX-01 cannot carry forward. Prefer a compatible verified official release meeting the floor for both tools.
+
+**Alternative for explicit owner decision only — P03-EX-01 (proposed, not granted):** allow only those same two embedded copies on this workstation for local, non-distributable Phase 03 scanner/index development and debug tests. Retain the controls, residual risks, invalidation triggers, upgrade obligation and original expiry ceiling above. Exclude other phases, CI, packaging, release, real user data and sensitive capabilities. No project dependency waiver. Stop on expiry, new applicable findings or changed inputs pending review.
+
+Separately require an explicit Phase 03 start instruction. Review the actual project's manifest, lock, target, features, native inputs, scripts, licenses, checksums and advisories before building. The fixture lock does not approve the product graph. [Phase 03](../phases/PHASE_03.md) owns traversal, incremental indexing, cancellation, bounded delivery and Windows acceptance tests.

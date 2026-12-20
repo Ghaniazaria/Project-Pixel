@@ -1,15 +1,15 @@
 ﻿# Phase 02 - Technical Architecture
 
-Status: IN REVIEW — incremental gates approved; read-only core sign-off pending
+Status: COMPLETE — 2026-12-17 · C6 approved for the native read-only scanner and private index architecture only
 
-[PE-02/r2](../phase-reports/PHASE_02_REPORT_R2.md) is the current decision record. The owner approved separate gates for architecture, isolated feasibility, implementation acceptance, sensitive feature activation and release. **Phase 03 is not authorized.** [PE-02/r1](../phase-reports/PHASE_02_REPORT.md) and [PE-02/FV1](../phase-reports/PHASE_02_FEASIBILITY_VALIDATION_PLAN.md) remain historical evidence.
+The [PE-02/r2 closure record](../phase-reports/PHASE_02_REPORT_R2.md#10-phase-02-closure) records the owner's decision, tested revision, synthetic C2–C5 evidence and limitations. [PE-02/r1](../phase-reports/PHASE_02_REPORT.md) and [PE-02/FV1](../phase-reports/PHASE_02_FEASIBILITY_VALIDATION_PLAN.md) remain historical evidence.
 
 ## Source
 The owner ratified the [versioned workspace snapshot](../phase-reports/PHASE_02_REPORT.md#1-owner-decisions-and-source-authority) in place of the unavailable `MASTER_PHASES.pdf`.
 
 ## Objective
 
-Formally establish the architecture for each approved scope before implementation. The first eligible scope is the native read-only scanner and index. Scanned files remain read-only; the private index requires separately bounded local writes. The contracts below remain subject to scoped technical approval.
+Formally establish the architecture for each approved scope before implementation. C6 covers metadata reads within a validated scope and bounded writes to a separate private index, staging data and SQLite sidecars. The broader contracts below retain their independent implementation, activation and release gates.
 
 ## Inputs
 
@@ -73,5 +73,7 @@ Keep source mutation, recovery execution, credential access and external AI tran
 
 - [x] Record A1–A6, the retained stack and the owner-approved incremental gates.
 - [x] Review contract examples, lifecycle rules and the offline path against the approved UX.
-- [ ] Resolve the in-scope architecture blockers and accept the core feasibility evidence (C1–C5).
-- [ ] Record dated read-only core approval and residual holds (C6).
+- [x] Resolve the in-scope architecture blockers and accept the core feasibility evidence (C1–C5).
+- [x] Record dated read-only core approval and residual holds (C6).
+
+**Handoff:** C2-EX-01 does not authorize Phase 03 use of the installed toolchain. The subsequent [Phase 03 start and P03-EX-01 decisions](PHASE_03.md#authorization) are separate from C6.
